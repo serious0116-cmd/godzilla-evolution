@@ -61,7 +61,7 @@ input#q:focus{border-color:#3a86a8}
 #board{position:relative}
 #sheet{position:fixed;inset:0;background:rgba(3,6,10,.76);display:none;z-index:50;backdrop-filter:blur(3px)}
 #sheet.on{display:flex;align-items:center;justify-content:center;padding:18px}
-.panel{.route{display:grid;grid-template-columns:1fr 110px 1fr;gap:10px;margin:8px 0 16px}.route-col{min-width:0;background:#101a24;border:1px solid #26384a;border-radius:12px;padding:10px}.route-label{display:block;color:#8fa8bd;font-size:12px;margin-bottom:8px}.route-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.route-chain i{font-style:normal;color:#6f879a}.route-node{display:inline-flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #33465a;background:#172330;color:#e8f1f8;border-radius:10px;padding:6px 8px;cursor:pointer;min-width:72px}.route-node img{width:42px;height:42px;object-fit:contain}.route-node b{font-size:12px}.route-node small{color:#9fb3c8;font-size:10px}.route-node.current{border-color:#ffcf4a;box-shadow:0 0 0 1px #ffcf4a inset}.current-col{background:#18221c}@media(max-width:720px){.route{grid-template-columns:1fr}.route-chain{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#16212c,#0f1721);border:1px solid #33465a;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.panel{.route{margin:8px 0 14px;background:#101a24;border:1px solid #26384a;border-radius:12px;padding:10px}.route-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.route-chain i{font-style:normal;color:#6f879a}.route-node{display:inline-flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #33465a;background:#172330;color:#e8f1f8;border-radius:10px;padding:6px 8px;cursor:pointer;min-width:72px}.route-node img{width:42px;height:42px;object-fit:contain}.route-node b{font-size:12px}.route-node small{color:#9fb3c8;font-size:10px}.route-node.current{border-color:#ffcf4a;box-shadow:0 0 0 1px #ffcf4a inset}.current-col{background:#18221c}@media(max-width:720px){.route-chain{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#16212c,#0f1721);border:1px solid #33465a;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
 .panel .top{display:flex;gap:14px;align-items:center}
 .panel .top .spr{width:78px;height:78px;display:flex;align-items:center;justify-content:center;background:#0a121a;border:1px solid #22303f;border-radius:10px;flex:none}
 .panel .top .spr img{max-height:70px;max-width:70px;image-rendering:pixelated}
@@ -273,35 +273,17 @@ function openSheet(id){
   const img=SPR[x.id]?'<img src="'+SPR[x.id]+'" alt="">':'';
   return '<button type="button" class="'+cls+'" onclick="openSheet(\''+x.id+'\')">'+img+'<b>'+x.zh+'</b><small>'+pwOf(x.id)+' 力</small></button>';
  }
- function ancestors(x,depth=0,seen=new Set()){
-  if(depth>10||seen.has(x.id))return [];seen.add(x.id);
-  const out=[];
-  x.req.forEach(g=>g.from.forEach(f=>{
-   const p=byId[f];if(!p)return;
-   out.push(...ancestors(p,depth+1,seen),p);
-  }));
-  return out;
- }
- function descendants(x,depth=0,seen=new Set()){
-  if(depth>10||seen.has(x.id))return [];seen.add(x.id);
-  const out=[];
-  DATA.filter(k=>k.req.some(g=>g.from.includes(x.id))).forEach(k=>{
-   out.push(k,...descendants(k,depth+1,seen));
-  });
-  return out;
- }
- const up=ancestors(m),down=descendants(m);
- const route='<div class="route"><div class="route-col"><span class="route-label">來源路線</span><div class="route-chain">'+(up.length?up.map(x=>routeNode(x,"up")).join('<i>→</i>'):'<em>起始蛋</em>')+'</div></div>'
-  +'<div class="route-col current-col"><span class="route-label">目前</span><div class="route-chain">'+routeNode(m,"now")+'</div></div>'
-  +'<div class="route-col"><span class="route-label">後續路線</span><div class="route-chain">'+(down.length?down.map(x=>routeNode(x,"down")).join('<i>→</i>'):'<em>最終形態</em>')+'</div></div></div>';
+ const route='<div class="route"><div class="route-chain">'+routeNode(m,"now")
+  +'<i>→</i>'
+  +(kids.length?kids.map(k=>routeNode(k,"down")).join(''):'<em>最終形態，無下一階</em>')
+  +'</div></div>';
  panel.innerHTML='<div class="top"><div class="spr">'+(SPR[m.id]?'<img src="'+SPR[m.id]+'">':'')+'</div>'
   +'<div><h2>'+m.zh+'</h2><div class="sup">'+m.en+' ｜ '+m.jp+' ｜ '+STAGE[m.st][0]+'</div></div>'
   +'<button class="x" onclick="document.getElementById(\'sheet\').classList.remove(\'on\')">✕</button></div>'
   +statBlock(id)
-  +'<h4>進化路線</h4>'+route
+  +'<h4>進化路線（僅顯示下一階）</h4>'+route
   +'<h4>進化條件'+(m.req.length>1?'（任一組達成就行）':'')+'</h4>'+alts
-  +(m.frag?'<div class="tip">死亡時有 15% 機率掉「G 細胞碎片」，撿到後可孵出碎片蛋。</div>':'')
-  +'<h4>直接下一階</h4><div class="go">'+(kids.length?kids.map(k=>'<span onclick="openSheet(\''+k.id+'\')">'+k.zh+'</span>').join(""):'<span>最終形態</span>')+'</div>';
+  +(m.frag?'<div class="tip">死亡時有 15% 機率掉「G 細胞碎片」，撿到後可孵出碎片蛋。</div>':'');
  sheet.classList.add("on");
 }
 // 搜尋與篩選
