@@ -39,14 +39,14 @@ input#q:focus{border-color:#3a86a8}
 .shead h2{font-size:15px;letter-spacing:.05em;color:#dceaf6}
 .shead span{font:500 11.5px/1 ui-monospace,monospace;color:#6f8598}
 .shead em{font-style:normal;font-size:11.5px;color:#516478;margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:12px}
 .mon{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:12px;padding:11px 11px 12px;
  cursor:pointer;transition:.15s;position:relative}
 .mon:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 10px 22px rgba(0,0,0,.45)}
 .mon.dim{opacity:.2;filter:saturate(.2)}.filter-status{margin-left:8px;color:#9fb3c8;font-size:12px;white-space:nowrap}.mon.hidden{display:none!important}.stage.empty{display:none}
 .mon.hit{border-color:#ffcf4a;box-shadow:0 0 0 1px #ffcf4a inset}
-.mon .spr{height:56px;display:flex;align-items:center;justify-content:center;margin:0 0 6px}
-.mon .spr img{max-height:56px;max-width:84px;image-rendering:pixelated}
+.mon .spr{height:76px;display:flex;align-items:center;justify-content:center;margin:0 0 6px}
+.mon .spr img{max-height:76px;max-width:96px;image-rendering:pixelated}
 .mon h3{font-size:13.4px;color:#fff;font-weight:700;line-height:1.35}
 .mon .en{font:500 9.6px/1.3 ui-monospace,monospace;color:#6f8598;margin-top:2px}
 .mon .jp{font:500 9.4px/1.3 ui-monospace,monospace;color:#4f6373;margin-bottom:7px}
@@ -85,14 +85,14 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid #1a2531;font-size:1
 /* ===== 完整血路圖 ===== */
 #wrap{position:relative;background:#0a121a;border:1px solid #1e2b39;border-radius:12px;overflow:auto;padding:14px}
 #chart{position:relative;transform-origin:0 0}
-#chart .cnode{position:absolute;width:176px;height:92px;overflow:hidden;background:#111a24;border:1px solid #24313f;border-left:4px solid var(--ac);
+#chart .cnode{position:absolute;width:198px;height:106px;overflow:hidden;background:#111a24;border:1px solid #24313f;border-left:4px solid var(--ac);
  border-radius:10px;padding:6px 8px;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.12s;z-index:2;box-sizing:border-box}
 #chart .cnode:hover{border-color:#ffcf4a;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-#chart .cnode img{max-height:40px;max-width:44px;image-rendering:pixelated;flex:none}
-.cnode img.pxspr{flex:none;width:40px;height:40px;max-width:44px;max-height:40px}
-#chart .cnode .nm{font-size:12.2px;font-weight:700;color:#fff;line-height:1.24;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#chart .cnode .sub{font:500 8.8px/1.3 ui-monospace,monospace;color:#6f8598;margin-top:2px}
-#chart .cnode .cg{font:600 9px/1 ui-monospace,monospace;color:#8fa6ba;background:#16222e;border:1px solid #26364a;border-radius:5px;padding:2px 4px;margin-left:auto;align-self:flex-start}
+#chart .cnode img{max-height:48px;max-width:52px;image-rendering:pixelated;flex:none}
+.cnode img.pxspr{flex:none;width:48px;height:48px;max-width:52px;max-height:48px}
+#chart .cnode .nm{font-size:13.2px;font-weight:700;color:#fff;line-height:1.24;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#chart .cnode .sub{font:500 9.4px/1.4 ui-monospace,monospace;color:#6f8598;margin-top:2px}
+#chart .cnode .cg{font:600 9.6px/1 ui-monospace,monospace;color:#8fa6ba;background:#16222e;border:1px solid #26364a;border-radius:5px;padding:2px 4px;margin-left:auto;align-self:flex-start}
 #chart svg{position:absolute;left:0;top:0;overflow:visible;z-index:1;pointer-events:none}
 #chart svg path.edge{fill:none;stroke:#3d7f9d;stroke-width:1.5;opacity:.55;transition:.15s}
 #chart svg path.edge.hot{stroke:#ffcf4a;stroke-width:2.6;opacity:1}
@@ -106,7 +106,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid #1a2531;font-size:1
 .mon .pw{font:800 11px/1 ui-monospace,monospace;border-radius:6px;padding:3px 6px;color:#0c1116}
 .p-hi{background:#e33b3b}.p-mid{background:#d8a13f}.p-lo{background:#4f93b3}.p-na{background:#3a4a5c;color:#cfe0ef}
 .mon .attr{font:600 10px/1 ui-monospace,monospace;color:#8fa6ba;border:1px solid #26364a;border-radius:6px;padding:3px 6px}
-#chart .cnode .cpw{position:absolute;top:6px;right:6px;font:800 9.5px/1 ui-monospace,monospace;border-radius:5px;padding:2px 4px;color:#0c1116}
+#chart .cnode .cpw{position:absolute;top:7px;right:7px;font:800 10.5px/1 ui-monospace,monospace;border-radius:5px;padding:2px 4px;color:#0c1116}
 #chart .cnode .cpw.p-na{color:#cfe0ef}
 .sheetstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:6px 0 14px}
 .sheetstat div{background:#111c26;border:1px solid #253445;border-radius:8px;padding:7px 9px}
@@ -372,7 +372,7 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
 
 <script>
 (function(){
- const NW=176,NH=92,COLW=244,ROWGAP=112;
+ const NW=198,NH=106,COLW=270,ROWGAP=128;
  const chart=document.getElementById("chart"),wrap=document.getElementById("wrap");
  function stageOf(id){return byId[id].st;}
  function build(){
@@ -448,16 +448,17 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
  let sc=1;
  function fit(){
   const availW=wrap.clientWidth-30;
-  const availH=Math.max(480,window.innerHeight-170);
-  sc=Math.min(1,availW/window._chartW,availH/chart.offsetHeight);
+  const availH=Math.max(480,window.innerHeight-170);void availH;
+  sc=Math.min(1,availW/window._chartW);
+  if(sc<0.9)sc=0.95;
   apply();
  }
  function apply(){
   chart.style.transform="scale("+sc+")";
   wrap.style.height=(chart.offsetHeight*sc+30)+"px";
  }
- document.getElementById("z-in").onclick=()=>{sc=Math.min(1.8,sc+0.12);apply();};
- document.getElementById("z-out").onclick=()=>{sc=Math.max(0.35,sc-0.12);apply();};
+ document.getElementById("z-in").onclick=()=>{sc=Math.min(2.2,sc+0.1);apply();};
+ document.getElementById("z-out").onclick=()=>{sc=Math.max(0.4,sc-0.1);apply();};
  document.getElementById("z-fit").onclick=fit;
  
 function buildRank(){
