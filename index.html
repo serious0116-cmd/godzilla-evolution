@@ -85,11 +85,11 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid #1a2531;font-size:1
 /* ===== 完整血路圖 ===== */
 #wrap{position:relative;background:#0a121a;border:1px solid #1e2b39;border-radius:12px;overflow:auto;padding:14px}
 #chart{position:relative;transform-origin:0 0}
-#chart .cnode{position:absolute;width:198px;height:106px;overflow:hidden;background:#111a24;border:1px solid #24313f;border-left:4px solid var(--ac);
+#chart .cnode{position:absolute;width:178px;height:100px;overflow:hidden;background:#111a24;border:1px solid #24313f;border-left:4px solid var(--ac);
  border-radius:10px;padding:6px 8px;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.12s;z-index:2;box-sizing:border-box}
 #chart .cnode:hover{border-color:#ffcf4a;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-#chart .cnode img{max-height:48px;max-width:52px;image-rendering:pixelated;flex:none}
-.cnode img.pxspr{flex:none;width:48px;height:48px;max-width:52px;max-height:48px}
+#chart .cnode img{max-height:44px;max-width:48px;image-rendering:pixelated;flex:none}
+.cnode img.pxspr{flex:none;width:44px;height:44px;max-width:48px;max-height:44px}
 #chart .cnode .nm{font-size:13.2px;font-weight:700;color:#fff;line-height:1.24;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #chart .cnode .sub{font:500 9.4px/1.4 ui-monospace,monospace;color:#6f8598;margin-top:2px}
 #chart .cnode .cg{font:600 9.6px/1 ui-monospace,monospace;color:#8fa6ba;background:#16222e;border:1px solid #26364a;border-radius:5px;padding:2px 4px;margin-left:auto;align-self:flex-start}
@@ -372,7 +372,7 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
 
 <script>
 (function(){
- const NW=198,NH=106,COLW=270,ROWGAP=128;
+ const NW=178,NH=100,COLW=188,ROWGAP=120;
  const chart=document.getElementById("chart"),wrap=document.getElementById("wrap");
  function stageOf(id){return byId[id].st;}
  function build(){
@@ -450,7 +450,6 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
   const availW=wrap.clientWidth-30;
   const availH=Math.max(480,window.innerHeight-170);void availH;
   sc=Math.min(1,availW/window._chartW);
-  if(sc<0.9)sc=0.95;
   apply();
  }
  function apply(){
