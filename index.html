@@ -322,6 +322,7 @@ for(let st=1;st<=7;st++){
    +(m.req.length>1?'<span class="cnt">條件 '+m.req.length+' 組</span>':'')
    +(m.frag?'<span class="frag">會掉碎片</span>':'');
   const sp=d.querySelector(".spr"); if(sp) sp.innerHTML=sprTag(m.id,'card');
+  d.onmousedown=e=>e.preventDefault();
   d.onclick=()=>openSheet(m.id);
   grid.appendChild(d);
  });
@@ -400,12 +401,14 @@ function openSheet(id){
   +'</div></div>';
  panel.innerHTML='<div class="top"><div class="spr">'+(SPR[m.id]?sprTag(m.id,'big'):'')+'</div>'
   +'<div><h2>'+m.zh+'</h2><div class="sup">'+m.en+' ｜ '+m.jp+' ｜ '+STAGE[m.st][0]+'</div></div>'
-  +'<button class="x" onclick="document.getElementById(\'sheet\').classList.remove(\'on\')">✕</button></div>'
+  +'<button type="button" class="x" onclick="document.getElementById(\'sheet\').classList.remove(\'on\')">✕</button></div>'
   +statBlock(id)
   +'<h4>進化路線（僅顯示下一階）</h4>'+route
   +'<h4>進化條件'+(m.req.length>1?'（任一組達成就行）':'')+'</h4>'+([].concat(...m.req.map(g=>g.req.map(t=>t.code))).some(c=>c.indexOf('mistake')===0)?'<div class="tip mtw">⚠ 這台機台的畫面不會顯示照顧失誤數字，只能自己記（按上方工具列的「照顧失誤 ＋1」）。</div>':'')+alts
   +(m.frag?'<div class="tip">死亡時有 15% 機率掉「G 細胞碎片」，撿到後可孵出碎片蛋。</div>':'');
+ const keepY2=window.scrollY;
  sheet.classList.add("on");
+ requestAnimationFrame(()=>{if(Math.abs(window.scrollY-keepY2)>1)window.scrollTo(0,keepY2);});
 }
 // 搜尋與篩選
 let mode="all";
@@ -498,7 +501,8 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
     +'<div><div class="nm">'+m.zh+'</div><div class="sub">'+m.en+'</div></div>'
     +(m.req.length>1?'<span class="cg">'+m.req.length+'</span>':'')
     +pwBadge(m.id,"cpw");
-   d.onclick=()=>openSheet(m.id);
+   d.onmousedown=e=>e.preventDefault();
+  d.onclick=()=>openSheet(m.id);
    d.onmouseenter=()=>hot(m.id);
    d.onmouseleave=()=>hot(null);
    chart.appendChild(d);
@@ -559,7 +563,8 @@ buildRank();
 document.getElementById("v-chart").onclick=()=>setView("chart");
  document.getElementById("v-rank").onclick=()=>setView("rank");
 document.getElementById("v-card").onclick=()=>setView("card");
- function setView(v){
+ function setView(v,keepY){
+  if(keepY===undefined)keepY=window.scrollY;
   document.body.dataset.view=v;
   wrap.style.display=v==="chart"?"block":"none";
   document.getElementById("board").style.display=v==="card"?"block":"none";
@@ -572,7 +577,8 @@ document.getElementById("v-card").onclick=()=>setView("card");
   if(v==="chart")setTimeout(fit,30);
   else if(v==="card")requestAnimationFrame(()=>requestAnimationFrame(()=>{if(window.drawLines)drawLines();}));
   else buildRank();
-  window.scrollTo({top:0,behavior:"smooth"});
+  // 保留原本的捲動位置，避免「點一下就跑回最上面」
+  if(keepY!=null)window.scrollTo(0,keepY);
  }
  document.getElementById("v-back").onclick=()=>setView("chart");
  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();},220);});
