@@ -111,18 +111,18 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid #1a2531;font-size:1
 /* ===== 完整血路圖 ===== */
 #wrap{position:relative;background:#0a121a;border:1px solid #1e2b39;border-radius:12px;overflow:auto;padding:14px}
 #chart{position:relative;transform-origin:0 0}
-#chart .cnode{position:absolute;width:178px;height:100px;overflow:hidden;background:#111a24;border:1px solid #24313f;border-left:4px solid var(--ac);
+#chart .cnode{position:absolute;width:168px;height:96px;overflow:hidden;background:#111a24;border:1px solid #24313f;border-left:4px solid var(--ac);
  border-radius:10px;padding:6px 8px;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.12s;z-index:2;box-sizing:border-box}
 #chart .cnode:hover{border-color:#ffcf4a;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-#chart .cnode img{max-height:44px;max-width:48px;image-rendering:pixelated;flex:none}
-.cnode img.pxspr{flex:none;width:44px;height:44px;max-width:48px;max-height:44px}
+#chart .cnode img{max-height:40px;max-width:44px;image-rendering:pixelated;flex:none}
+.cnode img.pxspr{flex:none;width:40px;height:40px;max-width:44px;max-height:40px}
 #chart .cnode .nm{font-size:13.2px;font-weight:700;color:#fff;line-height:1.24;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #chart .cnode .sub{font:500 9.4px/1.4 ui-monospace,monospace;color:#6f8598;margin-top:2px}
 #chart .cnode .cg{font:600 9.6px/1 ui-monospace,monospace;color:#8fa6ba;background:#16222e;border:1px solid #26364a;border-radius:5px;padding:2px 4px;margin-left:auto;align-self:flex-start}
 #chart svg{position:absolute;left:0;top:0;overflow:visible;z-index:1;pointer-events:none}
-#chart svg path.edge{fill:none;stroke:#3d7f9d;stroke-width:1.5;opacity:.55;transition:.15s}
-#chart svg path.edge.hot{stroke:#ffcf4a;stroke-width:2.6;opacity:1}
-#chart svg path.edge.cold{opacity:.06}
+#chart svg path.edge{fill:none;stroke:#4a89a8;stroke-width:1.15;opacity:.42;transition:.15s;stroke-linecap:round;stroke-linejoin:round}
+#chart svg path.edge.hot{stroke:#ffcf4a;stroke-width:2;opacity:1}
+#chart svg path.edge.cold{opacity:.05}
 .zoom{display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:11.5px;color:#7f95a9;flex-wrap:wrap}
 .zoom button{background:#16222e;border:1px solid #2b3c4c;color:#a9c0d2;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
 .zoom button.on{background:#1d4356;border-color:#3a86a8;color:#dff1fb}
@@ -226,6 +226,13 @@ em.warn{font-style:normal;color:#ffcf4a;background:rgba(255,207,74,.12);border-r
  .mon .req{grid-column:1/-1;grid-row:5;margin-top:10px}
 }
 :focus-visible{outline:2px solid #ffcf4a;outline-offset:2px}
+
+#chart .cnode .txt{min-width:0;flex:1 1 auto}
+#chart .cnode .cpw{position:static;display:inline-block;padding:1px 4px}
+#chart .cnode .sub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px}
+#chart .cnode .en2{font:500 9.2px/1.3 ui-monospace,monospace;color:#6f8598;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64px}
+#chart .cnode .cg2{font:600 8.8px/1 ui-monospace,monospace;color:#8fa6ba;background:#16222e;border:1px solid #26364a;border-radius:4px;padding:2px 4px}
+#chart .cnode .nm{padding-right:0}
 </style></head><body><div class="wrap">
 <header><div class="lcd"><small>DIGITAL MONSTER COLOR / GODZILLA 70th EDITION</small>
 <h1>怪獸對打機 COLOR <b>哥吉拉 70 週年版</b></h1>
@@ -449,7 +456,7 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
 
 <script>
 (function(){
- const NW=178,NH=100,COLW=188,ROWGAP=120;
+ const NW=168,NH=96,COLW=192,ROWGAP=138;
  const chart=document.getElementById("chart"),wrap=document.getElementById("wrap");
  function stageOf(id){return byId[id].st;}
  function build(){
@@ -472,19 +479,28 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
   for(let st=1;st<=7;st++){const l=stages[st]||[];if(!l.length)continue;
    const ys=l.map(i=>y[i]),a=Math.min(...ys),b=Math.max(...ys);
    const sh=(span-(b-a))/2-a;l.forEach(i=>y[i]+=sh);}
-  const H=span+NH+44, W=6*COLW+NW+16;
+  const H=span+NH+44, W=6*COLW+NW+14;
   chart.style.width=W+"px";chart.style.height=H+"px";
   const NS="http://www.w3.org/2000/svg";
   const svg=document.createElementNS(NS,"svg");
   svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox","0 0 "+W+" "+H);
-  svg.innerHTML='<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f93b3"/></marker></defs>';
+  svg.innerHTML='<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f93b3"/></marker></defs>';
   edges.forEach(([f,t])=>{
    const fx=(stageOf(f)-1)*COLW+NW+6, fy=y[f]+NH/2;
    const tx=(stageOf(t)-1)*COLW+6, ty=y[t]+NH/2;
-   const dx=Math.max(48,(tx-fx)*0.55);
+   const mx=Math.round((fx+tx)/2);
+   const r=Math.max(4,Math.min(10,Math.abs(ty-fy)/2,Math.abs(mx-fx)/2,Math.abs(tx-mx)/2));
+   const sgnY=ty===fy?0:(ty>fy?1:-1);
+   let d;
+   if(Math.abs(ty-fy)<2){d="M"+fx+","+fy+" L"+tx+","+ty;}
+   else{d="M"+fx+","+fy+" L"+(mx-r)+","+fy
+     +" Q"+mx+","+fy+" "+mx+","+(fy+r*sgnY)
+     +" L"+mx+","+(ty-r*sgnY)
+     +" Q"+mx+","+ty+" "+(mx+r)+","+ty
+     +" L"+tx+","+ty;}
    const pe=document.createElementNS(NS,"path");
    pe.setAttribute("class","edge");
-   pe.setAttribute("d","M"+fx+","+fy+" C"+(fx+dx)+","+fy+" "+(tx-dx)+","+ty+" "+tx+","+ty);
+   pe.setAttribute("d",d);
    pe.setAttribute("marker-end","url(#arw)");
    pe.dataset.for=t;pe.dataset.from=f;
    svg.appendChild(pe);
@@ -498,9 +514,9 @@ document.getElementById("f-line").onclick=function(){showLines=!showLines;
    d.style.top=(y[m.id]+22)+"px";
    d.style.setProperty("--ac",STAGE[m.st][1]);
    d.innerHTML=(SPR[m.id]?sprTag(m.id,'card'):'')
-    +'<div><div class="nm">'+m.zh+'</div><div class="sub">'+m.en+'</div></div>'
-    +(m.req.length>1?'<span class="cg">'+m.req.length+'</span>':'')
-    +pwBadge(m.id,"cpw");
+    +'<div class="txt"><div class="nm">'+m.zh+'</div>'
+    +'<div class="sub">'+pwBadge(m.id,"cpw")
+    +(m.req.length>1?'<span class="cg2">'+m.req.length+' 組</span>':'')+'</div></div>';
    d.onmousedown=e=>e.preventDefault();
   d.onclick=()=>openSheet(m.id);
    d.onmouseenter=()=>hot(m.id);
